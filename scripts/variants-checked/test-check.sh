@@ -127,6 +127,7 @@ expect "a promotion from dev is skipped" pass "a promotion pull request" dev
 expect "a promotion from staging is skipped" pass "a promotion pull request" staging
 expect "a promotion from main is skipped" pass "a promotion pull request" main
 expect "a release-please pull request is skipped" pass "a release-please pull request" "release-please--branches--main"
+expect "a Dependabot pull request is skipped" pass "a Dependabot pull request" "dependabot/npm_and_yarn/axios-1.2.3"
 expect "a docs-only pull request is skipped" pass "a docs-only pull request" feat/x $'docs/a.md\nCLAUDE.md\ndocs/img.png\n'
 expect "a change with one code path is checked" fail "has no \"Variants checked\" section" feat/x $'docs/a.md\nsrc/a.ts\n'
 expect "a branch merely named like a promotion is checked" fail "has no \"Variants checked\" section" dev-fix

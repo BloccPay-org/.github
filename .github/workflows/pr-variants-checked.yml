@@ -5,8 +5,8 @@ name: PR variants checked
 # changed rule's data or screen can be in (after a reload too) against every entry point that reaches it, each with its
 # test or the reason it does not apply. scripts/variants-checked/check.py holds the rule and what counts as a filled row.
 #
-# Skipped (passes) for a promotion pull request (head branch dev, staging or main), a release-please pull request and a
-# docs-only pull request (every changed path ends in .md or sits under docs/). The caller grants contents: read and
+# Skipped (passes) for a promotion pull request (head branch dev, staging or main), a release-please pull request, a
+# Dependabot pull request and a docs-only pull request (every changed path ends in .md or sits under docs/). The caller grants contents: read and
 # pull-requests: read, so the job can list the changed paths.
 
 on:

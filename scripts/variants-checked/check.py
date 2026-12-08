@@ -10,7 +10,8 @@ TODO, n/a, or text in angle brackets). The header row, the separator row and any
 
 Skipped, with exit 0:
 - a promotion pull request (head branch dev, staging or main) and a release-please pull request (head branch
-  release-please--*), the ones the ticket-link check skips;
+  release-please--*), the ones the ticket-link check skips, and a Dependabot pull request (head branch dependabot/*),
+  whose description a bot writes;
 - a docs-only pull request: every changed path ends in .md or sits under docs/ (--files-from names the changed paths, one
   a line; an empty or missing list runs the check).
 
@@ -100,6 +101,8 @@ def skip_reason(head_ref: str, paths: list) -> str:
         return "a promotion pull request"
     if head_ref.startswith("release-please--"):
         return "a release-please pull request"
+    if head_ref.startswith("dependabot/"):
+        return "a Dependabot pull request"
     if docs_only(paths):
         return "a docs-only pull request"
     return ""
