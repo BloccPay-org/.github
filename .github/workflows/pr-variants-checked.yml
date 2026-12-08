@@ -1,0 +1,45 @@
+name: PR variants checked
+
+# Reusable workflow. Each app repo calls it on its pull requests. It fails when the description has no "Variants checked"
+# section with at least one filled row of the table State or case | Entry point | Test or reason: every state the
+# changed rule's data or screen can be in (after a reload too) against every entry point that reaches it, each with its
+# test or the reason it does not apply. scripts/variants-checked/check.py holds the rule and what counts as a filled row.
+#
+# Skipped (passes) for a promotion pull request (head branch dev, staging or main), a release-please pull request and a
+# docs-only pull request (every changed path ends in .md or sits under docs/). The caller grants contents: read and
+# pull-requests: read, so the job can list the changed paths.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  variants-checked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out the check
+        uses: actions/checkout@v4
+        with:
+          repository: BloccPay-org/.github
+          ref: main
+          path: .variants-checked
+          sparse-checkout: scripts/variants-checked
+      - name: List the changed paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        # A list that cannot be read leaves the file empty, and the check runs.
+        run: |
+          gh api --paginate "repos/$REPO/pulls/$NUMBER/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/changed-paths" \
+            || : > "$RUNNER_TEMP/changed-paths"
+          echo "$(wc -l < "$RUNNER_TEMP/changed-paths") changed path(s)"
+      - name: Look for the variants checked
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: python3 .variants-checked/scripts/variants-checked/check.py --head-ref "$HEAD_REF" --files-from "$RUNNER_TEMP/changed-paths"

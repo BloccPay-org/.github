@@ -1,0 +1,21 @@
+name: Variants checked tests
+
+# Runs the variants checked check's own cases on a pull request into this repo that changes the check or its workflow.
+on:
+  pull_request:
+    paths:
+      - "scripts/variants-checked/**"
+      - ".github/workflows/pr-variants-checked.yml"
+      - ".github/workflows/variants-checked-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the cases
+        run: bash scripts/variants-checked/test-check.sh
