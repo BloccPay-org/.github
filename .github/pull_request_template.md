@@ -20,3 +20,19 @@ test that covers the row, or say in one line why it does not apply. Replace the 
 | State or case | Entry point | Test or reason |
 |---|---|---|
 |  |  |  |
+
+## Legacy behaviour and regression
+
+<!--
+Required: the "PR legacy checked" check looks for one filled row, or the one line below. Promotion, release-please and
+Dependabot pull requests are skipped; a docs-only pull request is not.
+One row per record or customer already live that the change touches: old rows, null or default values, drafts, earlier
+API clients, payments in flight, recurring jobs. Read what origin/main does for each today, and pin it with a test that
+passes before the change. "Changed on purpose?" starts with Yes or No. Replace the empty row below.
+When nothing already live behaves differently, delete the table and write instead, with the reason:
+No existing behaviour changes: <reason>
+-->
+
+| Existing case | On main today | After this PR | Changed on purpose? | Test |
+|---|---|---|---|---|
+|  |  |  |  |  |

@@ -1,0 +1,24 @@
+name: Legacy checked tests
+
+# Runs the legacy checked check's own cases on a pull request into this repo that changes the check, the variants checked
+# check it reads the table with, or either workflow.
+on:
+  pull_request:
+    paths:
+      - "scripts/legacy-checked/**"
+      - "scripts/variants-checked/**"
+      - ".github/workflows/pr-legacy-checked.yml"
+      - ".github/workflows/legacy-checked-tests.yml"
+      - ".github/pull_request_template.md"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the cases
+        run: bash scripts/legacy-checked/test-check.sh

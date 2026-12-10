@@ -16,7 +16,8 @@ Skipped, with exit 0:
   a line; an empty or missing list runs the check).
 
 The Claude Code Stop hook in each app repo (.claude/hooks/variants-checked.sh) applies the same row rule; a change to the
-rule here changes it there too.
+rule here changes it there too. scripts/legacy-checked/check.py reads its table with this file's helpers (strip_comments,
+cells, filled, PLACEHOLDER), so a change to them runs that check's cases too (legacy-checked-tests.yml).
 
 Usage: PR_BODY=... check.py [--head-ref REF] [--files-from PATH]
 Exit 0 when the table is there or the pull request is skipped, 1 when it is missing.
