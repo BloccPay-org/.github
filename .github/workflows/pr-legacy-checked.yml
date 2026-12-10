@@ -1,0 +1,42 @@
+name: PR legacy checked
+
+# Reusable workflow. Each app repo calls it on its pull requests. It looks for a "Legacy behaviour and regression" section
+# in the description: a filled row of the table Existing case | On main today | After this PR | Changed on purpose? | Test
+# for each record or customer already live that the change touches (old rows, null or default values, drafts, earlier API
+# clients, payments in flight, recurring jobs), or one line "No existing behaviour changes: <reason>" with its reason.
+# scripts/legacy-checked/check.py holds the rule; it reads the table the way scripts/variants-checked/check.py does.
+#
+# Skipped (passes) for a promotion pull request (head branch dev, staging or main), a release-please pull request and a
+# Dependabot pull request. A docs-only pull request is checked.
+#
+# MODE is warn while open pull requests take on the section: a missing section is a warning and the check passes. Set it
+# to fail to fail the pull request instead; that one line changes every repo, since each caller uses this file at main.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  MODE: warn
+
+jobs:
+  legacy-checked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out the check
+        uses: actions/checkout@v4
+        with:
+          repository: BloccPay-org/.github
+          ref: main
+          path: .legacy-checked
+          sparse-checkout: |
+            scripts/legacy-checked
+            scripts/variants-checked
+      - name: Look for the legacy behaviour and regression section
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: python3 .legacy-checked/scripts/legacy-checked/check.py --head-ref "$HEAD_REF" --mode "$MODE"
